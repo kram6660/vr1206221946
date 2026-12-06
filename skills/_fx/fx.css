@@ -1,0 +1,16 @@
+/* _fx/fx.css — base classes for the deterministic 3D stage. No CSS animations or transitions anywhere. */
+*, *::before, *::after { animation: none !important; transition: none !important; box-sizing: border-box; }
+.fx-stage { position: absolute; left: 0; top: 0; overflow: hidden; perspective: 2000px; perspective-origin: 50% 50%; transform-style: preserve-3d; background: #050608; }
+.fx-scene { position: absolute; left: 0; top: 0; overflow: hidden; background: #050608; perspective: 1100px; perspective-origin: 50% 46%; backface-visibility: hidden; transform-origin: 50% 50%; }
+.fx-world, .fx-world * { transform-style: preserve-3d; }
+.fx-world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.fx-layer { position: absolute; left: 0; top: 0; }
+.fx-flat { transform-style: flat !important; }
+.fx-dot { position: absolute; left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255,228,170,.95) 0%, rgba(214,174,98,.55) 38%, rgba(180,145,77,0) 70%); }
+.fx-grid { position: absolute; left: 0; top: 0; transform-origin: 50% 50%;
+  background-image: linear-gradient(rgba(180,145,77,.42) 2px, transparent 2px), linear-gradient(90deg, rgba(180,145,77,.42) 2px, transparent 2px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.6) 45%, transparent 100%); mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.6) 45%, transparent 100%); }
+.fx-slab { position: absolute; }
+.fx-slab > div { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.fx-slab-side { color: color-mix(in srgb, #5a4520 calc((1 - var(--k)) * 100%), #1a1309); }
+.fx-slab-face { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(105deg, #7a5d2a, #b4914d 40%, #f3dca6 50%, #b4914d 60%, #7a5d2a); }

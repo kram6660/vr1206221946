@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><title>fx post</title>
+<style>html,body{margin:0;background:#050608;overflow:hidden}#gl{position:absolute;left:0;top:0}#overlay{position:absolute;left:0;top:0;pointer-events:none}</style>
+<script src="gl.js"></script></head><body><canvas id="gl"></canvas><div id="overlay"></div>
+<script>
+// Compositor page for _fx/render.py: window.compose(t, info, jpegA_b64, jpegB_b64?) draws one final frame.
+// ?w=1080&h=1920&overlay=<path to a script defining window.overlay(t, info, el)> (subtitles / pill that must stay clean)
+(() => {
+  const q = new URLSearchParams(location.search), W = +q.get('w') || 1080, H = +q.get('h') || 1920;
+  const cv = document.getElementById('gl'); cv.width = W; cv.height = H; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const ov = document.getElementById('overlay'); ov.style.width = W + 'px'; ov.style.height = H + 'px';
+  const G = FXGL.create(cv);
+  const load = async (b64) => { const img = new Image(); img.src = 'data:image/jpeg;base64,' + b64; await img.decode(); return img; };
+  window.compose = async (t, info, a, b) => {
+    G.setTex('A', await load(a));
+    if (b) G.setTex('B', await load(b));
+    G.draw({ tr: info && info.gl ? info.gl : null, post: (info && info.post) || {} });
+    if (window.overlay) window.overlay(t, info || {}, ov);
+    return true;
+  };
+  window.ready = false;
+  const src = q.get('overlay');
+  const done = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { window.ready = true; });
+  if (src) { const s = document.createElement('script'); s.src = src; s.onload = done; s.onerror = () => { window.ovError = src; done(); }; document.head.appendChild(s); } else done();
+})();
+</script></body></html>
